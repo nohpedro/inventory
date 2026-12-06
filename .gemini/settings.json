@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "atlassian-jira": {
+      "httpUrl": "https://mcp.atlassian.com/v2/mcp"
+    }
+  }
+}
