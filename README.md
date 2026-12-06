@@ -10,10 +10,9 @@ Abre la carpeta del repositorio en VS Code. Con Node.js LTS instalado, ejecuta e
 npm.cmd ci
 npx.cmd playwright install chromium
 npm.cmd test
-npm.cmd run report
 ```
 
-`npm.cmd run test:headed` muestra la ventana del navegador. El informe HTML queda en `playwright-report`. Playwright guarda capturas y trazas de fallas en `test-results`. Jira y GitHub Copilot son opcionales para ejecutar los cinco casos.
+`npm.cmd run test:headed` muestra la ventana del navegador. Al terminar desde la terminal interactiva de VS Code se abre el informe HTML. Selecciona un caso para ver sus pasos y, si falló, la captura y la traza. Cierra el servidor con Ctrl+C. Desde Copilot o para volver a abrir el último informe, ejecuta `npm.cmd run report` en la terminal. El archivo queda en `playwright-report/index.html`. Playwright guarda capturas y trazas de fallas en `test-results`. Jira y GitHub Copilot son opcionales para ejecutar los cinco casos.
 
 ## Flujo en GitHub Copilot
 
@@ -42,23 +41,8 @@ npm.cmd run report
 
 La URL completa identifica el sitio y la clave. La autenticación se completa en Atlassian. Consulta la [guía de creación de espacios](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) y la [guía de Atlassian MCP](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/).
 
-## Ejecutar con Gemini CLI en Windows
+## Usar el chat integrado de VS Code en Windows
 
-Desde PowerShell, con Node.js LTS y acceso a internet:
+Abre la carpeta inventory, entra en Copilot Chat y usa tu sesión de GitHub. Si el selector de modelos de tu cuenta ofrece Gemini, puedes elegirlo allí. Ejecuta /validar-inventario para revisar la historia y correr Playwright. Para leer SWAG-1 directamente desde Jira, inicia atlassian-jira en .vscode/mcp.json y completa la autorización de Atlassian.
 
-~~~powershell
-Set-Location D:\Repositorios\inventory
-npm.cmd ci
-npx.cmd playwright install chromium
-npx.cmd @google/gemini-cli
-~~~
-
-Inicia sesión con Google si lo solicita. Dentro de Gemini ejecuta los comandos uno a la vez:
-
-~~~text
-/mcp auth atlassian-jira
-/mcp list
-/validar-inventario
-~~~
-
-Autoriza Jira con la cuenta que puede abrir [SWAG-1](https://qatestjbpedro.atlassian.net/browse/SWAG-1). Si solo necesitas probar SauceDemo, puedes ir directamente a /validar-inventario con el Markdown local. El comando usa la habilidad y los criterios del repositorio. En otra terminal abierta en esta carpeta, usa npm.cmd run report para consultar el último resultado o npm.cmd run test:headed para observar el navegador.
+Playwright también funciona desde la terminal con npm.cmd run test:headed. Google retiró el inicio de sesión personal de Gemini Code Assist y Gemini CLI el 18 de junio de 2026. Consulta la [nota de Google](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=es-419).

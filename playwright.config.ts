@@ -7,7 +7,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: process.env.CI ? 'never' : 'always' }]],
   use: {
     baseURL: 'https://www.saucedemo.com',
     trace: 'retain-on-failure',
