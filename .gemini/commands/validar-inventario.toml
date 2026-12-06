@@ -1,4 +1,0 @@
-description = "Revisa SWAG-1 y ejecuta las cinco pruebas UI de inventario"
-prompt = """
-Lee la historia SWAG-1 en https://qatestjbpedro.atlassian.net/browse/SWAG-1 si Atlassian MCP está conectado. Contrasta sus criterios con SwagLabs_Sorting_Inventory_User_Story.md y specs/inventory-sorting.md. Si Jira está inaccesible, continúa con la historia local. Sigue .github/skills/validar-inventario/SKILL.md. Ejecuta npm.cmd test en Windows o npm test en otros sistemas. Resume en español la fuente utilizada, los resultados, los criterios pendientes y la ruta del informe HTML.
-"""
